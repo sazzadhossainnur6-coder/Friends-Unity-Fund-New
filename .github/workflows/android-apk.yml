@@ -4,7 +4,8 @@ name: Build Friends Unity Fund APK
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches:
+      - main
 
 jobs:
   build:
@@ -18,17 +19,22 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
+
+      - name: Verify ZIP file
+        run: |
+          ls -la
+          test -f Friends-Unity-Fund-New.zip
 
       - name: Extract Android project
         run: |
-          unzip -q Friends-Unity-Fund-New-Starter.zip
-          cd Friends-Unity-Fund-New
+          unzip -q Friends-Unity-Fund-New.zip
+          test -d Friends-Unity-Fund-New/app
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: '8.9'
 
       - name: Build APK
         run: |
@@ -39,3 +45,4 @@ jobs:
         with:
           name: Friends-Unity-Fund-debug-apk
           path: Friends-Unity-Fund-New/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
