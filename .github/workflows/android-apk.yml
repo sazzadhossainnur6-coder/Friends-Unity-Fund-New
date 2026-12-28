@@ -36,6 +36,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Generate SHA-1
+        run: |
+          gradle -p Friends-Unity-Fund-New :app:signingReport
+
       - name: Build APK
         run: |
           gradle -p Friends-Unity-Fund-New :app:assembleDebug
